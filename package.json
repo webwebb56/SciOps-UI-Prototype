@@ -1,22 +1,29 @@
 {
-  "name": "minimal-repro",
-  "version": "1.0.0",
-  "description": "A minimal Electron application",
+  "name": "sciops-workspace",
+  "version": "0.1.0",
+  "description": "A lightweight data analysis platform for scientific operations",
   "main": "main.js",
   "scripts": {
     "start": "electron ."
   },
-  "repository": "https://github.com/electron/minimal-repro",
+  "repository": "https://github.com/YOUR_USERNAME/sciops-workspace",
   "keywords": [
-    "Electron",
-    "quick",
-    "start",
-    "tutorial",
-    "demo"
+    "electron",
+    "data-analysis",
+    "bioinformatics",
+    "visualization",
+    "duckdb",
+    "vega-lite",
+    "omics"
   ],
-  "author": "GitHub",
-  "license": "CC0-1.0",
+  "author": "Your Name",
+  "license": "MIT",
   "devDependencies": {
     "electron": "^37.4.0"
+  },
+  "dependencies": {
+    "vega": "^5.30.0",
+    "vega-lite": "^5.21.0",
+    "vega-embed": "^6.26.0"
   }
 }

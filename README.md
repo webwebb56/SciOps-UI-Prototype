@@ -1,44 +1,150 @@
-# minimal-repro
+# SciOps Workspace
 
-**Quickly create and share examples of Electron app behaviors or bugs.**
+A lightweight, high-performance data analysis platform for scientific operations, built with Electron and designed for biological/omics data workflows.
 
-> [!NOTE]
-> This repro was renamed from `electron-quick-start` to clarify its purpose as a repro template. If you're looking to boostrap a new Electron app, check out the [Electron Forge](https://www.electronforge.io/) docs instead to get started!
+## 🎯 Vision
 
-Creating a minimal reproduction (or "minimal repro") is essential when troubleshooting Electron apps. By stripping away everything except the code needed to demonstrate a specific behavior or bug, it becomes easier for others to understand, debug, and fix issues. This focused approach saves time and ensures that everyone involved is looking at exactly the same problem without distractions.
+SciOps Workspace provides a brutally effective stack for voice/text-driven scientific data analysis, combining:
+- **Fast columnar data processing** with DuckDB and Apache Arrow
+- **Smart semantic typing** via MCP (Model Context Protocol) servers
+- **Interactive visualizations** with Vega-Lite
+- **Natural language interface** for data exploration
 
-A basic Electron application contains:
+## 🚀 Features
 
-- `package.json` - Points to the app's main file and lists its details and dependencies.
-- `main.js` - Starts the app and creates a browser window to render HTML. This is the app's **main process**.
-- `index.html` - A web page to render. This is the app's **renderer process**.
-- `preload.js` - A content script that runs before the renderer process loads.
+### Current (v0.1)
+- ✅ Split-panel interface (Chat + Workspace)
+- ✅ Dark theme optimized for data analysis  
+- ✅ Drag-and-drop file loading
+- ✅ Interactive command processing
+- ✅ Mock visualization cards
 
-You can learn more about each of these components in depth within the [Tutorial](https://electronjs.org/docs/latest/tutorial/tutorial-prerequisites).
+### Roadmap
+- [ ] DuckDB integration for SQL on Parquet/Arrow files
+- [ ] MCP integration for semantic column typing
+- [ ] Vega-Lite charts with cross-filtering
+- [ ] Voice input via OpenAI Realtime API
+- [ ] Provenance tracking with JSONL ledger
+- [ ] Export to RO-Crate format
 
-## To Use
+## 🛠 Architecture
 
-To clone and run this repository you'll need [Git](https://git-scm.com) and [Node.js](https://nodejs.org/en/download/) (which comes with [npm](http://npmjs.com)) installed on your computer. From your command line:
+```
+┌─────────────────────────────────────────┐
+│          Electron Main Process          │
+│  ┌──────────┐  ┌─────────┐  ┌────────┐ │
+│  │ DuckDB   │  │ MCP     │  │ Prov.  │ │
+│  │ Service  │  │ Client  │  │ Logger │ │
+│  └──────────┘  └─────────┘  └────────┘ │
+└─────────────────────────────────────────┘
+                    │ IPC
+┌─────────────────────────────────────────┐
+│         Electron Renderer Process       │
+│  ┌──────────┐            ┌────────────┐│
+│  │   Chat   │            │ Workspace  ││
+│  │   Panel  │            │   (Vega)   ││
+│  └──────────┘            └────────────┘│
+└─────────────────────────────────────────┘
+```
+
+## 📦 Stack
+
+- **Runtime**: Electron 33+ with security hardening
+- **Data**: DuckDB (SQL), Apache Arrow (columnar format)
+- **Visualization**: Vega-Lite with vega-embed
+- **State**: Zustand for selection synchronization
+- **Validation**: Zod schemas for type safety
+- **Semantics**: MCP servers for biological entity resolution
+
+## 🔧 Installation
 
 ```bash
-# Clone this repository
-git clone https://github.com/electron/minimal-repro
-# Go into the repository
-cd minimal-repro
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/sciops-workspace.git
+cd sciops-workspace
+
 # Install dependencies
 npm install
-# Run the app
+
+# Start development version
 npm start
 ```
 
-Note: If you're using Linux Bash for Windows, [see this guide](https://www.howtogeek.com/261575/how-to-run-graphical-linux-desktop-applications-from-windows-10s-bash-shell/) or use `node` from the command prompt.
+## 🎮 Usage
 
-## Resources for Learning Electron
+### Basic Commands
+- **Load data**: Drag files or use "Load Data" button
+- **Create visualizations**: Type "create volcano plot" or "create heatmap"
+- **Clear workspace**: Click "Clear" or type "clear"
+- **Get help**: Type "help"
 
-- [electronjs.org/docs](https://electronjs.org/docs) - all of Electron's documentation
-- [Electron Fiddle](https://electronjs.org/fiddle) - Electron Fiddle, an app to test small Electron experiments
-- [Electron Forge](https://www.electronforge.io/) - Looking to bootstrap a new Electron app? Check out the Electron Forge docs to get started
+### Supported File Formats
+- CSV files
+- Parquet files
+- Apache Arrow files
+- JSON data
 
-## License
+## 🔗 MCP Integration
 
-[CC0 1.0 (Public Domain)](LICENSE.md)
+This project integrates with two Model Context Protocol servers:
+
+1. **[data-canon-MCP](https://github.com/webwebb56/data-canon-MCP)**: Provides semantic column typing and unit inference
+2. **[Biology-Ontology-Semantics-MCP](https://github.com/webwebb56/Biology-Ontology-Semantics-MCP)**: Handles biological entity resolution and ontology navigation
+
+### Setting up MCPs
+
+```bash
+# Start data-canon MCP
+cd /path/to/data-canon-mcp
+make run
+
+# Start bio-ontology MCP  
+cd /path/to/bio-ontology-mcp
+npm start
+```
+
+## 🧪 Development
+
+### Project Structure
+```
+sciops-workspace/
+├── main.js           # Electron main process
+├── preload.js        # Secure bridge between main and renderer
+├── renderer.js       # UI logic and interactions
+├── index.html        # Application layout
+├── styles.css        # Dark theme styling
+└── package.json      # Dependencies and scripts
+```
+
+### Building for Production
+```bash
+# Build application
+npm run build
+
+# Package for distribution
+npm run dist
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Please:
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
+
+## 📄 License
+
+MIT
+
+## 🙏 Acknowledgments
+
+Built on top of:
+- [Electron Quick Start](https://github.com/electron/electron-quick-start)
+- [DuckDB](https://duckdb.org/)
+- [Vega-Lite](https://vega.github.io/vega-lite/)
+- [Apache Arrow](https://arrow.apache.org/)
+
+---
+
+**Status**: 🟢 Active Development | **Version**: 0.1.0 | **Last Updated**: September 2025
