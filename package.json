@@ -19,7 +19,7 @@
   "author": "Your Name",
   "license": "MIT",
   "devDependencies": {
-    "electron": "^37.4.0"
+    "electron": "^38.1.1"
   },
   "dependencies": {
     "vega": "^5.30.0",
